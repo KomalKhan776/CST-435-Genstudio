@@ -1,0 +1,24 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: genstudio-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: MAX_DDPM_STEPS          # measured 0.28 s/image at 50 steps on one full CPU core; Render Free has less
+        value: "100"
+      - key: ENABLE_EVALUATION       # Inception-v3 does not fit in 512 MB next to the models
+        value: "0"
+      - key: TORCH_THREADS
+        value: "1"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SIGNING_PRIVATE_KEY_B64   # python -m genstudio.keygen
+        sync: false

@@ -1,0 +1,90 @@
+{
+ "config": {
+  "n": 5000,
+  "ddpm_steps": 1000,
+  "bootstrap": 200,
+  "seed": 1234,
+  "data": "./data",
+  "out": "artifacts/metrics.json",
+  "families": "vae,ddpm"
+ },
+ "reference": "PneumoniaMNIST train split (4,708 images)",
+ "models": {
+  "vae": {
+   "fid": 162.33384567764534,
+   "is_mean": 2.1622379953474944,
+   "is_std": 0.057278826638743535,
+   "fid_ci": [
+    161.00602292306536,
+    163.66166843222533
+   ],
+   "is_ci": [
+    2.1381608500728793,
+    2.1863151406221095
+   ],
+   "n": 5000,
+   "sampling_seconds_total": 0.24,
+   "sampling_ms_per_image": 0.048,
+   "device": "cuda",
+   "bootstrap": {
+    "fid": {
+     "se_approx": 0.6774605890714275,
+     "percentile": [
+      162.29952014284441,
+      164.9551656520044
+     ]
+    },
+    "is": {
+     "se_approx": 0.012284257793170985,
+     "percentile": [
+      2.1395288109214476,
+      2.187683101470678
+     ]
+    },
+    "B": 200,
+    "ci_method": "point estimate \u00b1 1.96 \u00d7 SE; SE approximated after the run as (percentile 97.5 \u2212 2.5)/3.92 from the original 200-resample bootstrap. Raw percentile intervals kept under 'percentile'."
+   }
+  },
+  "ddpm": {
+   "fid": 28.55802750449115,
+   "is_mean": 2.118252474068812,
+   "is_std": 0.0464254560826514,
+   "fid_ci": [
+    27.29135310929138,
+    29.824701899690922
+   ],
+   "is_ci": [
+    2.0901116615657864,
+    2.146393286571837
+   ],
+   "n": 5000,
+   "sampling_seconds_total": 658.99,
+   "sampling_ms_per_image": 131.798,
+   "device": "cuda",
+   "ddpm_steps": 1000,
+   "bootstrap": {
+    "fid": {
+     "se_approx": 0.6462624465304967,
+     "percentile": [
+      29.16759877480427,
+      31.700947565203816
+     ]
+    },
+    "is": {
+     "se_approx": 0.01435755739950262,
+     "percentile": [
+      2.0864844985870152,
+      2.1427661235930655
+     ]
+    },
+    "B": 200,
+    "ci_method": "point estimate \u00b1 1.96 \u00d7 SE; SE approximated after the run as (percentile 97.5 \u2212 2.5)/3.92 from the original 200-resample bootstrap. Raw percentile intervals kept under 'percentile'."
+   }
+  }
+ },
+ "baseline_real_test_vs_train": {
+  "fid": 23.673275669772266,
+  "is_mean": 2.587000494432165,
+  "is_std": 0.1435297903228884
+ }
+}

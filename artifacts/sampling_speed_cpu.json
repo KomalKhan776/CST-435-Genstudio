@@ -1,0 +1,40 @@
+{
+ "device": "cpu",
+ "torch": "2.14.1+cu130",
+ "machine": "x86_64",
+ "gpu": null,
+ "threads": 1,
+ "batch": 8,
+ "trials": 3,
+ "weights_trained": {
+  "vae": true,
+  "ddpm": true
+ },
+ "results": {
+  "vae": {
+   "ms_per_image_mean": 0.774,
+   "ms_per_image_sd": 0.16,
+   "ms_per_image_min": 0.673,
+   "images_per_s": 1292.32
+  },
+  "ddpm_10_steps": {
+   "ms_per_image_mean": 43.289,
+   "ms_per_image_sd": 1.485,
+   "ms_per_image_min": 42.266,
+   "images_per_s": 23.1
+  },
+  "ddpm_50_steps": {
+   "ms_per_image_mean": 276.854,
+   "ms_per_image_sd": 42.992,
+   "ms_per_image_min": 228.652,
+   "images_per_s": 3.61
+  },
+  "ddpm_250_steps": {
+   "ms_per_image_mean": 1270.147,
+   "ms_per_image_sd": 98.924,
+   "ms_per_image_min": 1174.3,
+   "images_per_s": 0.79
+  }
+ },
+ "png_encode_ms_per_image": 0.163
+}

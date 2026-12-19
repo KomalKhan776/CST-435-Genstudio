@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+httpx>=0.27
+pydantic>=2.7
+cryptography>=43
+jsonschema>=4.22
+pillow>=10
+numpy<2.2
+torch-fidelity>=0.3        # only used when ENABLE_EVALUATION=1
+scipy

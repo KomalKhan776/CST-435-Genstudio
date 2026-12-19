@@ -1,0 +1,24 @@
+{
+ "model_family": "ddpm",
+ "run_name": "ddpm-pneumonia28-seed42",
+ "hyperparameters": {
+  "iters": 40000,
+  "batch_size": 128,
+  "lr": 0.0002,
+  "base": 32,
+  "timesteps": 1000,
+  "ema": 0.999,
+  "seed": 42,
+  "amp": true,
+  "save_every": 2000,
+  "resume": true,
+  "beta_schedule": "linear 1e-4..0.02",
+  "objective": "simple eps-MSE",
+  "params": 1306913
+ },
+ "training_duration": 1478.1506378650665,
+ "final_loss": 0.02208934133313596,
+ "seed": 42,
+ "device": "cuda",
+ "weights_sha256": "68cda4e39ee38effb3b22e100e4864559a4854aa00e54888caf375f45bd7a261"
+}

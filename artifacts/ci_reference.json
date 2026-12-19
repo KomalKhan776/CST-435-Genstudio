@@ -1,0 +1,21 @@
+{
+ "vae": {
+  "fid": 169.54970687734385,
+  "is_mean": 2.146320445289663,
+  "is_std": 0.08763792272779646,
+  "n": 1000,
+  "sampling_seconds_total": 0.06,
+  "sampling_ms_per_image": 0.062,
+  "device": "cuda"
+ },
+ "ddpm": {
+  "fid": 32.624229928284166,
+  "is_mean": 2.150653896871085,
+  "is_std": 0.07529228628736213,
+  "n": 1000,
+  "sampling_seconds_total": 12.54,
+  "sampling_ms_per_image": 12.541,
+  "device": "cuda",
+  "ddpm_steps": 100
+ }
+}

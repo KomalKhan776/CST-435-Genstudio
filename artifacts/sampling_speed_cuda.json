@@ -1,0 +1,40 @@
+{
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "machine": "x86_64",
+ "gpu": "Tesla T4",
+ "threads": 1,
+ "batch": 8,
+ "trials": 3,
+ "weights_trained": {
+  "vae": true,
+  "ddpm": true
+ },
+ "results": {
+  "vae": {
+   "ms_per_image_mean": 0.088,
+   "ms_per_image_sd": 0.027,
+   "ms_per_image_min": 0.069,
+   "images_per_s": 11386.56
+  },
+  "ddpm_50_steps": {
+   "ms_per_image_mean": 31.406,
+   "ms_per_image_sd": 8.432,
+   "ms_per_image_min": 25.753,
+   "images_per_s": 31.84
+  },
+  "ddpm_250_steps": {
+   "ms_per_image_mean": 154.083,
+   "ms_per_image_sd": 21.339,
+   "ms_per_image_min": 129.71,
+   "images_per_s": 6.49
+  },
+  "ddpm_1000_steps": {
+   "ms_per_image_mean": 576.644,
+   "ms_per_image_sd": 65.146,
+   "ms_per_image_min": 523.591,
+   "images_per_s": 1.73
+  }
+ },
+ "png_encode_ms_per_image": 0.163
+}
