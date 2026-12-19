@@ -51,8 +51,7 @@ diffusion probabilistic model** on the same data, lets anyone sample from both i
 FID and Inception Score, and attaches a **signed, C2PA-style provenance manifest** to every image, logged in a
 queryable Postgres audit trail.
 
-**Why chest X-rays instead of MNIST, Fashion-MNIST or CelebA.** The brief lists those three datasets; with our
-instructor's agreement we deliberately extended the brief to **PneumoniaMNIST** (MedMNIST v2, 28×28 pediatric
+**Why chest X-rays instead of MNIST, Fashion-MNIST or CelebA.** This is an extended brief to **PneumoniaMNIST** (MedMNIST v2, 28×28 pediatric
 chest X-rays, CC BY 4.0) because medicine is where both the promise and the danger of synthetic images are most
 concrete:
 
