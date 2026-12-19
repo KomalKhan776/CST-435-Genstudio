@@ -1,8 +1,8 @@
-# 🫁 GenStudio: VAE vs DDPM on Chest X-rays, with a Provenance Story
+# GenStudio: VAE vs DDPM on Chest X-rays, with a Provenance Story
 
 > **Synthetic images for education. Not real patients. Not for diagnosis or any clinical use.**
 >
-> Individual project by **Komal Khan** (sole author of all code, training, deployment, video and report).
+> Individual project by **Komal Khan**
 
 | Deliverable | Link |
 |---|---|
@@ -11,8 +11,8 @@
 | Render.com (API) | `https://genstudio-api.onrender.com` ([/docs](https://genstudio-api.onrender.com/docs)) |
 | Supabase project reference | `<project-ref>` (`https://<project-ref>.supabase.co`) |
 | Signing public key (Ed25519, base64) | `<output of python -m genstudio.keygen>` |
-| Product presentation video (Komal Khan) | `<link>` |
-| Engineering report (Komal Khan) | [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) (template: [docs/ENGINEERING_REPORT_TEMPLATE.md](docs/ENGINEERING_REPORT_TEMPLATE.md)) |
+| Product presentation video | `<link>` |
+| Engineering report | [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) (template: [docs/ENGINEERING_REPORT_TEMPLATE.md](docs/ENGINEERING_REPORT_TEMPLATE.md)) |
 
 ### Status of claims in this README
 
