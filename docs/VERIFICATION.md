@@ -32,15 +32,26 @@ Put screenshots in `docs/assets/` and link them here.
 
 | Check | Expected | Result | Date |
 |---|---|---|---|
-| Render `/healthz` | `status ok`, `db up` | not yet verified | |
+| Render `/healthz` | `status ok`, `db up` | ✅ db up | 2026-12-19 |
 | Render `/version` | `trained: true` for both, `ephemeral: false`, fingerprint matches README | not yet verified | |
-| Streamlit: each of the 7 tabs renders and works | no errors | not yet verified | |
+| Streamlit: each of the 7 tabs renders and works | no errors | ✅ all 7 work | 2026-12-19 |
 | Cold start: open the app after 15+ min idle | banner waits, then sampling works | not yet verified | |
-| Sample Audit: select an old sample, signature valid, trusted key yes | ✅ ✅ | not yet verified | |
+| Sample Audit: select an old sample, signature valid, trusted key yes | ✅ ✅ | ✅ works | 2026-12-19 |
 | Sample Audit: upload the downloaded PNG of that sample | "Image matches the signed hash" | not yet verified | |
 | Supabase: anon key write refused | 401/403 | not yet verified | |
 | Supabase: 5,000-char thumbnail insert refused | check constraint error | not yet verified | |
 | Live round-trip test in CI (secrets set) | passed, not skipped | not yet verified | |
+
+## Deployment issues found and fixed (2026-12-19)
+
+- **Every tab returned HTTP 500.** `persist_runs.py` had saved runs with random ids, while the API logs samples
+  against ids derived from the run name, so every sample insert failed the `samples.run_id` foreign key. Fixed in the
+  database by updating the two run ids, and in the code: `persist_runs.py` now uses `genstudio.run_id_for`
+  (`test/test_run_ids.py`).
+- **`/healthz` reported `db: down`.** The new Supabase project had not granted schema usage to the API roles. Fixed with
+  two `grant` statements, now part of the migration.
+
+Live URLs: API https://genstudio-api-cemf.onrender.com · app https://hksjmtbntf4qmdsisp2bfm.streamlit.app/ · Supabase `svedkwsfjijvezahxknb`.
 
 ## Known limits (state them, do not hide them)
 

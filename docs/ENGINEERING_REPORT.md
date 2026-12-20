@@ -114,9 +114,9 @@ The live Supabase round trip runs when the database credentials are set as repos
 
 | Tier | Link |
 |---|---|
-| Streamlit Cloud (UI) | `<Streamlit URL>` |
-| Render.com (API) | `<Render URL>` |
-| Supabase project reference | `<project-ref>` |
+| Streamlit Cloud (UI) | https://hksjmtbntf4qmdsisp2bfm.streamlit.app/ |
+| Render.com (API) | https://genstudio-api-cemf.onrender.com |
+| Supabase project reference | `svedkwsfjijvezahxknb` |
 | Video walkthrough | `<link>` |
 
 ## AI assistance
