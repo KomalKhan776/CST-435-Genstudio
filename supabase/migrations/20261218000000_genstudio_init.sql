@@ -97,4 +97,8 @@ create policy "anon read samples"   on public.samples              for select to
 create policy "anon read manifests" on public.provenance_manifests for select to anon, authenticated using (true);
 -- No insert/update/delete policies: only the service role (FastAPI on Render) can write.
 
+-- Some new Supabase projects do not grant these by default; without them PostgREST answers
+-- "permission denied" and the API's /healthz reports db: down.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
 grant select on public.runs, public.samples, public.provenance_manifests, public.sample_audit to anon, authenticated;
