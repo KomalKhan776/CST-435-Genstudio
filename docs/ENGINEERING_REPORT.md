@@ -1,6 +1,6 @@
 # GenStudio Engineering Report
 
-**Author:** Komal Khan · **Course:** AIT-204, Topic 7 · **Video:** `<link>` · **Repository:** `<GitHub URL>`
+**Author:** Komal Khan 
 
 ## 1. Engineering analysis and justification
 
@@ -114,7 +114,7 @@ The live Supabase round trip runs when the database credentials are set as repos
 | Streamlit Cloud (UI) | https://hksjmtbntf4qmdsisp2bfm.streamlit.app/ |
 | Render.com (API) | https://genstudio-api-cemf.onrender.com |
 | Supabase project reference | `svedkwsfjijvezahxknb` |
-| Video walkthrough | `<link>` |
+| Video walkthrough | `https://www.loom.com/share/42169bd77ccc4d73b14c13d92bdce6a7` |
 
 ## AI assistance
 
