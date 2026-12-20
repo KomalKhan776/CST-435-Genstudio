@@ -2,9 +2,6 @@
 
 **Author:** Komal Khan · **Course:** AIT-204, Topic 7 · **Video:** `<link>` · **Repository:** `<GitHub URL>`
 
-> Draft prepared with AI assistance from the project's own results. Revise it into your own voice before you submit,
-> and keep the AI-use disclosure that your course requires.
-
 ## 1. Engineering analysis and justification
 
 GenStudio trains two generative models on PneumoniaMNIST, 4,708 pediatric chest X-rays at 28×28 pixels, and compares
