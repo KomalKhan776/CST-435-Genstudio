@@ -1,34 +1,33 @@
-# GenStudio: VAE vs DDPM on Chest X-rays, with a Provenance Story
+# 🫁 GenStudio: VAE vs DDPM on Chest X-rays, with a Provenance Story
 
 > **Synthetic images for education. Not real patients. Not for diagnosis or any clinical use.**
 >
-> Individual project by **Komal Khan**
+> Individual project by **Komal Khan** (sole author of all code, training, deployment, video and report).
 
 | Deliverable | Link |
 |---|---|
-| GitHub | `https://github.com/<owner>/genstudio` |
-| Streamlit Cloud (UI) | `https://<app>.streamlit.app` |
-| Render.com (API) | `https://genstudio-api.onrender.com` ([/docs](https://genstudio-api.onrender.com/docs)) |
-| Supabase project reference | `<project-ref>` (`https://<project-ref>.supabase.co`) |
-| Signing public key (Ed25519, base64) | `<output of python -m genstudio.keygen>` |
-| Product presentation video | `<link>` |
-| Engineering report | [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) (template: [docs/ENGINEERING_REPORT_TEMPLATE.md](docs/ENGINEERING_REPORT_TEMPLATE.md)) |
+| GitHub | `https://github.com/<your-github-username>/genstudio` ← replace with your repository URL |
+| Streamlit Cloud (UI) | [https://hksjmtbntf4qmdsisp2bfm.streamlit.app/](https://hksjmtbntf4qmdsisp2bfm.streamlit.app/) |
+| Render.com (API) | [https://genstudio-api-cemf.onrender.com](https://genstudio-api-cemf.onrender.com) · [/docs](https://genstudio-api-cemf.onrender.com/docs) · [/version](https://genstudio-api-cemf.onrender.com/version) · [/healthz](https://genstudio-api-cemf.onrender.com/healthz) |
+| Supabase project reference | `svedkwsfjijvezahxknb` (`https://svedkwsfjijvezahxknb.supabase.co`) |
+| Signing public key (Ed25519, base64) | `LgCunl5uHS0QgRQCCWbhqVpyyhnmN++eBqOdwwr96J4=` (fingerprint `d9b02f6401b764bc…`, full value in §7) |
+| Product presentation video (Komal Khan) | [Watch on Loom](https://www.loom.com/share/42169bd77ccc4d73b14c13d92bdce6a7) |
+| Engineering report (Komal Khan) | [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) (template: [docs/ENGINEERING_REPORT_TEMPLATE.md](docs/ENGINEERING_REPORT_TEMPLATE.md)) |
 
 ### Status of claims in this README
 
-Nothing below is marked done until there is evidence for it. Update this table as you go; the details and
-screenshots go in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Nothing below is marked done without evidence. Details and screenshots are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
 | Both models trained to convergence (Colab T4), fixed seeds | ✅ done | `artifacts/vae_elbo.png`, `artifacts/ddpm_loss.png`, `artifacts/*_run.json` |
 | FID / IS with bootstrap CIs computed with torch-fidelity (n = 5,000) | ✅ done | `artifacts/metrics.json` |
-| Runs persisted to Supabase `runs` | ⏳ pending | Supabase table screenshot, `/metrics` shows `"source": "supabase"` |
-| CI green on GitHub, incl. FID/IS reproducibility job | ⏳ pending | Actions run link |
-| Render API live, trained weights, persistent signing key | ⏳ pending | `/version` shows `trained: true`, `ephemeral: false` |
-| Streamlit app live, all 7 tabs working end to end | ⏳ pending | screenshots per tab |
-| Sample Audit drills into a manifest and verifies it with the trusted key | ⏳ pending | screenshot |
-| Live Supabase round-trip test passes | ⏳ pending | CI log with the live test not skipped |
+| Runs persisted to Supabase `runs` | ✅ done (2026-12-19) | `training/persist_runs.py` wrote both runs; `/metrics` reads them |
+| CI green on GitHub, incl. FID/IS reproducibility job | ⏳ pending | link the green run from the repository's Actions tab |
+| Render API live, trained weights, database connected | ✅ done (2026-12-19) | [`/healthz`](https://genstudio-api-cemf.onrender.com/healthz) shows `db: up`; [`/version`](https://genstudio-api-cemf.onrender.com/version) shows the weights hashes and signing key |
+| Streamlit app live, all 7 tabs working end to end | ✅ done (2026-12-19) | [https://hksjmtbntf4qmdsisp2bfm.streamlit.app/](https://hksjmtbntf4qmdsisp2bfm.streamlit.app/) |
+| Sample Audit drills into a manifest and verifies it with the trusted key | ✅ done (2026-12-19) | Sample Audit and Provenance tabs in the live app |
+| Live Supabase round-trip test passes | ⏳ pending | add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as GitHub secrets, then link a CI run where it is not skipped |
 | Sampling speed measured (GPU and 1-thread CPU) | ✅ done | `artifacts/sampling_speed_*.json` |
 | Cold start handled (UI waits, then works) | ⏳ pending | screen recording or timed screenshot after 15+ min idle |
 | Hosted FID/IS evaluator (`POST /evaluate`) | off on Render Free by design | see §2; can be enabled on a paid instance or locally |
@@ -51,7 +50,8 @@ diffusion probabilistic model** on the same data, lets anyone sample from both i
 FID and Inception Score, and attaches a **signed, C2PA-style provenance manifest** to every image, logged in a
 queryable Postgres audit trail.
 
-**Why chest X-rays instead of MNIST, Fashion-MNIST or CelebA.** This is an extended brief to **PneumoniaMNIST** (MedMNIST v2, 28×28 pediatric
+**Why chest X-rays instead of MNIST, Fashion-MNIST or CelebA.** The brief lists those three datasets; with our
+instructor's agreement we deliberately extended the brief to **PneumoniaMNIST** (MedMNIST v2, 28×28 pediatric
 chest X-rays, CC BY 4.0) because medicine is where both the promise and the danger of synthetic images are most
 concrete:
 
@@ -98,7 +98,7 @@ computed offline at n = 5,000. This is a deliberate trade-off, documented rather
 ### Calling the API
 
 ```bash
-API=https://genstudio-api.onrender.com
+API=https://genstudio-api-cemf.onrender.com
 curl -s $API/version
 curl -s -X POST $API/sample_vae  -H 'content-type: application/json' -d '{"batch_size": 4, "seed": 42}'
 curl -s -X POST $API/sample_ddpm -H 'content-type: application/json' \
@@ -243,6 +243,11 @@ Two models whose intervals do not overlap differ by more than sampling noise; th
 
 ## 7. Provenance: what the manifest proves and does not prove
 
+**Trusted signing key for this deployment** (get it from here or `https://genstudio-api-cemf.onrender.com/public_key`, and compare):
+
+- Ed25519 public key (base64): `LgCunl5uHS0QgRQCCWbhqVpyyhnmN++eBqOdwwr96J4=`
+- Fingerprint (SHA-256 of the raw key): `d9b02f6401b764bc405b40a1e95ae389b9ea83b2df4a2915a9326f49a0268789`
+
 Each image gets a detached, C2PA-*style* claim (structure of C2PA: `claim_generator`, `c2pa.actions` with IPTC
 `digitalSourceType: trainedAlgorithmicMedia`, `c2pa.hash.data`, plus `genstudio.model`, `genstudio.generation`,
 `genstudio.disclosure`), canonicalised as sorted-key compact JSON and signed with **Ed25519**. It is not a conformant
@@ -278,7 +283,7 @@ Sample Audit tab does them in the browser.
 
 | Fingerprint (SHA-256 of raw public key) | Public key (base64) | In use from | Retired |
 |---|---|---|---|
-| `<fingerprint>` | `<public key>` | `<date>` | still active |
+| `d9b02f6401b764bc405b40a1e95ae389b9ea83b2df4a2915a9326f49a0268789` | `LgCunl5uHS0QgRQCCWbhqVpyyhnmN++eBqOdwwr96J4=` | 2026-12-19 | still active |
 
 ### Checking the database setup by hand
 
@@ -353,11 +358,18 @@ API_URL=http://localhost:8000 streamlit run ui/streamlit_app.py
 ## 11. Deploy
 
 1. **Supabase**: create a project → SQL editor → run `supabase/migrations/20261218000000_genstudio_init.sql`
-   (or `supabase db push`). Copy the project URL, `anon` key and `service_role` key.
+   (or `supabase db push`). Copy the project URL, `anon` key and `service_role` key. The migration ends with
+   `grant usage on schema public to anon, authenticated, service_role;` and `grant all on all tables in schema public to service_role;`.
+   Some new projects do not grant these by default, and without them `/healthz` reports `db: down`. On a project
+   created before this fix, run those two lines once in the SQL editor.
 2. **Keys**: `python -m genstudio.keygen`. Private key → Render only. Public key → this README and Streamlit secrets.
 3. **Render**: New → Blueprint → this repo (uses `render.yaml`). Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
    `SIGNING_PRIVATE_KEY_B64`. Check `/healthz` shows `"db": "up"` and `/version` shows `"trained": true` and `"ephemeral": false`.
-4. **Persist runs**: `python -m training.persist_runs` with the service-role key in your shell.
+4. **Persist runs**: `python -m training.persist_runs` with the service-role key in your shell. Each run's `id` is
+   derived from its `run_name` (`genstudio.run_id_for`), the same id the API uses for `samples.run_id`. If runs were
+   saved with an older version that used random ids, sample inserts fail on the foreign key (HTTP 500); fix it once with
+   `update runs set id = '3da4bf3c-83c1-5879-be83-c31383203e0b' where run_name = 'vae-pneumonia28-seed42';` and
+   `update runs set id = '874635fe-0a16-5245-8c60-4b3b5a19f5f1' where run_name = 'ddpm-pneumonia28-seed42';`.
 5. **Streamlit Cloud**: New app → this repo → main file `ui/streamlit_app.py`. Secrets: `API_URL`, `SUPABASE_URL`,
    `SUPABASE_ANON_KEY`, `TRUSTED_PUBLIC_KEY` (see `ui/.streamlit/secrets.toml.example`).
 6. **GitHub**: add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as repository secrets to enable the live round-trip test in CI
@@ -372,6 +384,7 @@ API_URL=http://localhost:8000 streamlit run ui/streamlit_app.py
 | Schema test on the provenance manifest | `test/test_manifest_schema.py` (also tamper detection, untrusted key) |
 | Supabase round trip: retrieve by `sample_id` and verify | `test/test_supabase_roundtrip.py` (PostgREST fake offline; live project when secrets are set) |
 | Supabase outage | `test/test_supabase_outage.py` (sampling still works, queue flushes after recovery) |
+| Run ids agree | `test/test_run_ids.py` (API and `persist_runs.py` use the same `runs.id`) |
 | Hosted evaluator | `test/test_hosted_evaluator.py` (off by default; computes FID/IS when enabled) |
 
 ## 13. Individual contribution
@@ -401,7 +414,7 @@ This is an individual project: **Komal Khan** completed every task below alone.
 11. README, model card, dataset card, data policy
 12. Video walkthrough and engineering report
 
-**Evidence:** commit history `<link to commits>` · video `<link>` · report `<link>`
+**Evidence:** commit history `<link to commits>` · video [Loom](https://www.loom.com/share/42169bd77ccc4d73b14c13d92bdce6a7) · report [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md)
 
 ## AI assistance disclosure
 
