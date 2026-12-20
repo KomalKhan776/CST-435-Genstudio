@@ -16,14 +16,13 @@ from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
-from genstudio import DATASET_NAME, __version__
+from genstudio import DATASET_NAME, __version__, run_id_for
 from genstudio.imaging import b64, decode_upload, png_bytes, sha256_hex, thumbnail_b64
 from genstudio.provenance import SIGNATURE_ALG, Signer, verify_manifest
 from genstudio.registry import ARTIFACTS_DIR, Loaded, load_models
 
 from .store import MemoryStore, StoreUnavailable, SupabaseStore
 
-RUN_NS = uuid.UUID("6f1c3a52-7d1e-4b8e-9a43-1d1b5c0e9a77")
 CLAIM_GENERATOR = f"GenStudio/{__version__} (FastAPI on Render)"
 
 DATASET_CARD = {
@@ -101,7 +100,7 @@ def create_app(store=None, models: Optional[Loaded] = None, signer: Optional[Sig
     def run_row(fam: str) -> dict:
         meta = m.run_meta.get(fam, {})
         name = meta.get("run_name", f"{fam}-pneumonia28-{'trained' if getattr(m, fam + '_trained') else 'untrained'}")
-        return {"id": str(uuid.uuid5(RUN_NS, name)), "model_family": fam, "run_name": name, "dataset": DATASET_NAME,
+        return {"id": run_id_for(name), "model_family": fam, "run_name": name, "dataset": DATASET_NAME,
                 "hyperparameters": meta.get("hyperparameters", {}), "training_duration": meta.get("training_duration"),
                 "final_loss": meta.get("final_loss"), "seed": meta.get("seed"),
                 "weights_sha256": m.vae_sha if fam == "vae" else m.ddpm_sha, "device": meta.get("device")}
