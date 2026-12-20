@@ -12,7 +12,7 @@
 | Supabase project reference | `svedkwsfjijvezahxknb` (`https://svedkwsfjijvezahxknb.supabase.co`) |
 | Signing public key (Ed25519, base64) | `LgCunl5uHS0QgRQCCWbhqVpyyhnmN++eBqOdwwr96J4=` (fingerprint `d9b02f6401b764bc…`, full value in §7) |
 | Product presentation video (Komal Khan) | [Watch on Loom](https://www.loom.com/share/42169bd77ccc4d73b14c13d92bdce6a7) |
-| Engineering report (Komal Khan) | [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) (template: [docs/ENGINEERING_REPORT_TEMPLATE.md](docs/ENGINEERING_REPORT_TEMPLATE.md)) |
+| Engineering report (Komal Khan) | [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) |
 
 ### Status of claims in this README
 
