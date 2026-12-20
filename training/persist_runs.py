@@ -10,6 +10,8 @@ import sys
 
 import httpx
 
+from genstudio import run_id_for
+
 
 def main():
     url, key = os.environ["SUPABASE_URL"].rstrip("/"), os.environ["SUPABASE_SERVICE_ROLE_KEY"]
@@ -22,6 +24,7 @@ def main():
         r = json.load(open(p))
         mm = metrics["models"].get(fam, {})
         rows.append({
+            "id": run_id_for(r["run_name"]),  # same id the API uses for samples.run_id
             "model_family": fam, "run_name": r["run_name"], "dataset": "PneumoniaMNIST-28",
             "hyperparameters": r["hyperparameters"], "training_duration": r["training_duration"],
             "final_loss": r.get("final_loss"), "seed": r.get("seed"), "weights_sha256": r["weights_sha256"],
