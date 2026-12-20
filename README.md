@@ -1,4 +1,4 @@
-# 🫁 GenStudio: VAE vs DDPM on Chest X-rays, with a Provenance Story
+# GenStudio: VAE vs DDPM on Chest X-rays
 
 > **Synthetic images for education. Not real patients. Not for diagnosis or any clinical use.**
 >
@@ -6,7 +6,7 @@
 
 | Deliverable | Link |
 |---|---|
-| GitHub | `https://github.com/<your-github-username>/genstudio` ← replace with your repository URL |
+| GitHub | https://github.com/KomalKhan776/CST-435-Genstudio |
 | Streamlit Cloud (UI) | [https://hksjmtbntf4qmdsisp2bfm.streamlit.app/](https://hksjmtbntf4qmdsisp2bfm.streamlit.app/) |
 | Render.com (API) | [https://genstudio-api-cemf.onrender.com](https://genstudio-api-cemf.onrender.com) · [/docs](https://genstudio-api-cemf.onrender.com/docs) · [/version](https://genstudio-api-cemf.onrender.com/version) · [/healthz](https://genstudio-api-cemf.onrender.com/healthz) |
 | Supabase project reference | `svedkwsfjijvezahxknb` (`https://svedkwsfjijvezahxknb.supabase.co`) |
@@ -285,7 +285,7 @@ Sample Audit tab does them in the browser.
 |---|---|---|---|
 | `d9b02f6401b764bc405b40a1e95ae389b9ea83b2df4a2915a9326f49a0268789` | `LgCunl5uHS0QgRQCCWbhqVpyyhnmN++eBqOdwwr96J4=` | 2026-12-19 | still active |
 
-### Checking the database setup by hand
+### Checking the database setup
 
 After running the migration, run these in the Supabase SQL editor; each should give the stated result.
 
@@ -305,7 +305,7 @@ curl -s -X POST "$SUPABASE_URL/rest/v1/runs" -H "apikey: $ANON" -H "Authorizatio
      -H 'content-type: application/json' -d '{"model_family":"vae","run_name":"should-fail"}'
 ```
 
-## 8. Ethics, watermarking, governance (summary; full text in the engineering report)
+## 8. Ethics, watermarking, governance (summary)
 
 - **Named harm: fabricated medical scans.** Scaled to full resolution, the same pipeline could make convincing chest
   X-rays used for insurance or disability fraud, fake research data, inserting false findings into a patient record,
@@ -420,7 +420,7 @@ This is an individual project: **Komal Khan** completed every task below alone.
 
 The code scaffold and documentation drafts were produced with help from Claude (Anthropic), an AI assistant, and then
 reviewed, run, trained, deployed and edited by Komal Khan. The engineering report's analysis and reflections are the
-author's own words, and all reported numbers come from the author's own runs.
+author own words, and all reported numbers come from the author own runs.
 
 ## References
 Kingma & Welling 2014 (VAE) · Ho, Jain & Abbeel 2020 (DDPM) · Rogge & Rasul, *The Annotated Diffusion Model* (Hugging
