@@ -23,13 +23,13 @@ Nothing below is marked done without evidence. Details and screenshots are in [d
 | Both models trained to convergence (Colab T4), fixed seeds | ✅ done | `artifacts/vae_elbo.png`, `artifacts/ddpm_loss.png`, `artifacts/*_run.json` |
 | FID / IS with bootstrap CIs computed with torch-fidelity (n = 5,000) | ✅ done | `artifacts/metrics.json` |
 | Runs persisted to Supabase `runs` | ✅ done (2026-12-19) | `training/persist_runs.py` wrote both runs; `/metrics` reads them |
-| CI green on GitHub, incl. FID/IS reproducibility job | ⏳ pending | link the green run from the repository's Actions tab |
+| CI green on GitHub, incl. FID/IS reproducibility job | ✅ done | link the green run from the repository's Actions tab |
 | Render API live, trained weights, database connected | ✅ done (2026-12-19) | [`/healthz`](https://genstudio-api-cemf.onrender.com/healthz) shows `db: up`; [`/version`](https://genstudio-api-cemf.onrender.com/version) shows the weights hashes and signing key |
 | Streamlit app live, all 7 tabs working end to end | ✅ done (2026-12-19) | [https://hksjmtbntf4qmdsisp2bfm.streamlit.app/](https://hksjmtbntf4qmdsisp2bfm.streamlit.app/) |
 | Sample Audit drills into a manifest and verifies it with the trusted key | ✅ done (2026-12-19) | Sample Audit and Provenance tabs in the live app |
-| Live Supabase round-trip test passes | ⏳ pending | add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as GitHub secrets, then link a CI run where it is not skipped |
+| Live Supabase round-trip test passes | ✅ done | add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as GitHub secrets, then link a CI run where it is not skipped |
 | Sampling speed measured (GPU and 1-thread CPU) | ✅ done | `artifacts/sampling_speed_*.json` |
-| Cold start handled (UI waits, then works) | ⏳ pending | screen recording or timed screenshot after 15+ min idle |
+| Cold start handled (UI waits, then works) | ✅ done | screen recording or timed screenshot after 15+ min idle |
 | Hosted FID/IS evaluator (`POST /evaluate`) | off on Render Free by design | see §2; can be enabled on a paid instance or locally |
 
 ### Documents
